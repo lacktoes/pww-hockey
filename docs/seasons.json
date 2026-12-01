@@ -4,10 +4,10 @@
     {
       "season": "2026-27",
       "file": "data-2026-27.json",
-      "weeks": 9,
+      "weeks": 10,
       "teams": 12,
-      "complete": true,
-      "last_updated": "2026-11-30T17:30:18.823695+00:00"
+      "complete": false,
+      "last_updated": "2026-12-01T11:19:44.161400+00:00"
     },
     {
       "season": "2025-26",
