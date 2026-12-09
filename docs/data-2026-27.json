@@ -2,7 +2,7 @@
   "meta": {
     "season": "2026-27",
     "league_key": "477.l.1809",
-    "last_updated": "2026-12-09T07:18:04.565284+00:00",
+    "last_updated": "2026-12-09T10:17:46.229199+00:00",
     "current_week": 11,
     "complete": false,
     "goalie_min": 3
@@ -4979,7 +4979,7 @@
             "2",
             "2",
             "2",
-            "T"
+            "2"
           ],
           "source": "yahoo"
         }
@@ -5093,8 +5093,8 @@
           "HIT": 14.0,
           "BLK": 16.0,
           "W": 0.0,
-          "SV": 0.0,
-          "SV%": 0.0,
+          "SV": 2.0,
+          "SV%": 0.4,
           "SHO": 0.0
         },
         "The Jackson 5 Holes": {
@@ -5162,7 +5162,7 @@
         "Jts blacktastics": 539.55,
         "Moore Misconduct": 415.89,
         "slap and tickle": 524.53,
-        "The Beezus Christs": 357.68,
+        "The Beezus Christs": 402.53,
         "The Jackson 5 Holes": 189.47,
         "Thumpers \ud83c\udfd2": 741.66,
         "The Cougars": 583.33,
@@ -5176,7 +5176,7 @@
         "Jts blacktastics": 197.72,
         "Moore Misconduct": -411.97,
         "slap and tickle": -162.94,
-        "The Beezus Christs": -59.17,
+        "The Beezus Christs": -14.32,
         "The Jackson 5 Holes": -210.19,
         "Thumpers \ud83c\udfd2": 112.38,
         "The Cougars": -169.1,
@@ -5205,8 +5205,8 @@
         "slap and tickle",
         "Adam's Assassins",
         "Moore Misconduct",
-        "MacHawks",
         "The Beezus Christs",
+        "MacHawks",
         "Don Cherry Lemons",
         "The Jackson 5 Holes"
       ],
@@ -5218,7 +5218,7 @@
         "Jts blacktastics": 1,
         "Moore Misconduct": 1,
         "slap and tickle": 1,
-        "The Beezus Christs": 0,
+        "The Beezus Christs": 1,
         "The Jackson 5 Holes": 0,
         "Thumpers \ud83c\udfd2": 2,
         "The Cougars": 1,
@@ -5263,7 +5263,7 @@
             "Jts blacktastics": [3, 4, 23, 2, 18, 16, 12, 3, 1, 22, 25, 0, 1],
             "Moore Misconduct": [4, 4, 0, 2, 19, 45, 21, 8, 1, 17, 18, 0, 1],
             "slap and tickle": [2, 9, 4, 3, 26, 42, 11, 8, 0, 0, 0, 0, 0],
-            "The Beezus Christs": [1, 4, 4, 4, 22, 20, 13, 6, 0, 0, 0, 0, 0],
+            "The Beezus Christs": [1, 4, 4, 4, 22, 20, 13, 6, 0, 2, 5, 0, 1],
             "The Jackson 5 Holes": [1, 4, 0, 2, 24, 13, 10, 10, 0, 0, 0, 0, 0],
             "Thumpers \ud83c\udfd2": [2, 1, 6, 1, 15, 25, 7, 3, 1, 23, 24, 0, 1],
             "The Cougars": [5, 7, 4, 5, 17, 66, 6, 8, 0, 27, 32, 0, 1],
