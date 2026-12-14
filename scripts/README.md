@@ -85,6 +85,31 @@ python scripts/fetch_data.py --refetch-all --season 2025-26   # ignore the week 
 Completed weeks are cached and skipped. Only the live week and the one before it
 are refetched, since Yahoo backdates stat corrections.
 
+## Refresh schedule
+
+GitHub's own `schedule:` trigger is best effort. In Nov-Dec 2026 it ran about 2 of the 7
+daily times, 3 to 13 hours late, so it's only a backstop now. The on-time refreshes come
+from **cron-job.org**, which calls the workflow's "run now" API (`workflow_dispatch`).
+GitHub starts those within a minute.
+
+- **Request:** `POST https://api.github.com/repos/lacktoes/pww-hockey/actions/workflows/update-dashboard.yml/dispatches`
+- **Headers:**
+  - `Authorization: Bearer <token>`
+  - `Accept: application/vnd.github+json`
+  - `X-GitHub-Api-Version: 2022-11-28`
+  - `Content-Type: application/json`
+- **Body:** `{"ref":"main"}`. Success is HTTP 204, with an empty body.
+- **Token:** a fine-grained personal access token for this repository only, with
+  **Actions: Read and write** and nothing else. It lives only in cron-job.org.
+- **Jobs (timezone Australia/Brisbane):**
+  - **Monday finals:** `*/15 12-16 * * 1`, every 15 minutes from 12:00 to 16:45 on
+    Mondays, when Sunday night's games finish.
+  - **Daily:** `0 9-15 * * *`, hourly from 9am to 3pm.
+- **Out of season:** turn both jobs off in cron-job.org (May to September).
+
+The workflow's `concurrency` group queues a run that starts while another is still going,
+so runs never race each other's push.
+
 ## Backfilling
 
 A season is roughly `weeks × teams × 2` Yahoo calls — about 500 per season, so a
