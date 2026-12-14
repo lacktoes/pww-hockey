@@ -85,7 +85,13 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 .week-display { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; min-width: 130px; justify-content: center; }
 .live-badge { font-size: 11px; font-weight: 700; color: #ff4444; letter-spacing: 0.05em; animation: pulse 1.8s ease-in-out infinite; }
 @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.35; } }
-.header-meta { font-size: 12px; color: var(--text-2); white-space: nowrap; }
+.header-meta { font-size: 12px; color: var(--text-2); white-space: nowrap; display: flex; align-items: center; gap: 10px; }
+.refresh-btn { padding: 5px 11px; border-radius: 6px; border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--border));
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface-2)); color: var(--text-1); font: inherit; font-size: 12px;
+  font-weight: 600; cursor: pointer; transition: background 0.15s; }
+.refresh-btn:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 26%, var(--surface-2)); }
+.refresh-btn:disabled { opacity: 0.7; cursor: default; }
+.refresh-btn[hidden] { display: none; }
 
 /* ── Page layout ───────────────────────────────────────────────────── */
 main { max-width: var(--max-w); margin: 0 auto; padding: 20px; display: flex; flex-direction: column; gap: 16px; }

@@ -17,9 +17,80 @@ let curSeason     = null;
 let applyingHash  = false;  // guards the hashchange listener against our own writes
 
 // ── Bootstrap ───────────────────────────────────────────────────────────────
+// ── Refresh button ──────────────────────────────────────────────────────────
+// Asks the Cloudflare Worker (worker/refresh-worker.js) to start an update. The Worker holds
+// the GitHub token and the rules: hidden within 30 minutes of the last update or run, and
+// when no NHL game is live or has finished since the data was updated (US overnight).
+// Empty = no button.
+const REFRESH_API = "";
+const REFRESH_GAP_MS = 30 * 60 * 1000;
+let refreshTimer = null;
+
+function initRefresh() {
+  const btn = document.getElementById("refresh-btn");
+  if (!btn || !REFRESH_API) return;
+  btn.addEventListener("click", requestRefresh);
+  checkRefresh();
+  setInterval(checkRefresh, 5 * 60 * 1000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) checkRefresh(); });
+}
+
+const manifestUpdated = () => {
+  const cur = manifest && manifest.seasons.find(s => s.season === manifest.current);
+  return cur && cur.last_updated ? Date.parse(cur.last_updated) : null;
+};
+
+async function checkRefresh() {
+  const btn = document.getElementById("refresh-btn");
+  if (!btn || btn.dataset.state) return;               // busy or waiting on new results
+  const asOf = manifestUpdated();
+  if (asOf && Date.now() - asOf < REFRESH_GAP_MS) { btn.hidden = true; return; }   // no need to ask
+  try {
+    const s = await (await fetch(REFRESH_API + "/status")).json();
+    btn.hidden = !s.show;
+    btn.title = s.reason === "live" ? "A game is on: pull the latest stats from Yahoo"
+              : "Games have finished since the last update: pull them from Yahoo";
+  } catch (e) {
+    btn.hidden = true;
+  }
+}
+
+async function requestRefresh() {
+  const btn = document.getElementById("refresh-btn");
+  if (btn.dataset.state === "ready") { location.reload(); return; }
+  btn.disabled = true; btn.dataset.state = "busy"; btn.textContent = "Starting…";
+  let ok = false;
+  try {
+    const r = await fetch(REFRESH_API + "/refresh", { method: "POST" });
+    ok = r.status === 202;
+  } catch (e) { /* treated as not started */ }
+  if (!ok) {
+    btn.textContent = "↻ Refresh"; btn.disabled = false; delete btn.dataset.state;
+    btn.hidden = true; checkRefresh();
+    return;
+  }
+  // The update takes about 2 minutes, then GitHub Pages publishes it. Watch for it.
+  btn.textContent = "Updating… ~2 min"; btn.dataset.state = "waiting";
+  const before = manifestUpdated(), started = Date.now();
+  clearInterval(refreshTimer);
+  refreshTimer = setInterval(async () => {
+    const m = await loadManifest();
+    const cur = m && m.seasons.find(s => s.season === m.current);
+    const after = cur && cur.last_updated ? Date.parse(cur.last_updated) : null;
+    if (after && after !== before) {
+      clearInterval(refreshTimer);
+      btn.textContent = "New results: tap to reload"; btn.disabled = false; btn.dataset.state = "ready";
+    } else if (Date.now() - started > 8 * 60 * 1000) {
+      clearInterval(refreshTimer);
+      btn.textContent = "Still updating: reload in a minute"; btn.disabled = true;
+    }
+  }, 30 * 1000);
+}
+
 async function init() {
   try {
     manifest = await loadManifest();
+    initRefresh();
     initTabs();
     initAllPlayControls();
     initRaceControls();

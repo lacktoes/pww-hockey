@@ -110,6 +110,10 @@ GitHub starts those within a minute.
 The workflow's `concurrency` group queues a run that starts while another is still going,
 so runs never race each other's push.
 
+The site's **↻ Refresh** button starts runs too, through a Cloudflare Worker that holds the
+token. It only offers a refresh when the data is over 30 minutes old and a game is live or
+has finished since the last update. See `worker/README.md`.
+
 ## Backfilling
 
 A season is roughly `weeks × teams × 2` Yahoo calls — about 500 per season, so a
