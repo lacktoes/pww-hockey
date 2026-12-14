@@ -1482,7 +1482,10 @@ function renderRaceChart() {
     long ? { weekday: "long", day: "numeric", month: "short", timeZone: "UTC" }
          : { weekday: "short", day: "numeric", timeZone: "UTC" });
   const xLabels = days.map((d, i) =>
-    `<text class="race-tick" x="${xs(i).toFixed(1)}" y="${y1 + 16}" text-anchor="middle">${fmtDay(d)}</text>`).join("");
+    `<text class="race-tick" x="${xs(i).toFixed(1)}" y="${y1 + 16}" text-anchor="middle">${fmtDay(d)}</text>` +
+    // the live week's last day is still being played: say so under its date
+    (i === n - 1 && !d.final   // final is false only on the live week's last day
+      ? `<text class="race-tick race-sofar" x="${xs(i).toFixed(1)}" y="${y1 + 29}" text-anchor="middle">so far</text>` : "")).join("");
 
   // lines, drawn leader last so it sits on top
   const lastD = days[n - 1];

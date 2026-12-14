@@ -1,4 +1,5 @@
 // Run: node tests/daily.test.js
+// (trailing-empty-day cases at the end)
 // One hand-made week, three teams, three days: who leads the weekly PWW score each day.
 const assert = require("node:assert/strict");
 const DR = require("../docs/daily.js");
@@ -67,5 +68,25 @@ assert.equal(tie.days[1].rank.B, 1, "level teams keep the previous day's order")
 
 // no day-by-day totals (older seasons): nothing to draw
 assert.equal(DR.compute({ stats: { A: {} } }), null);
+
+// Live week, today's games not started: today's row is all zeros. It must not appear as a
+// copy of yesterday (which later looks like the day was rewritten when real results land).
+const liveDays = { cols, days: {
+  "2026-10-05": { A: row({ G: 2 }), B: row({ G: 1 }) },
+  "2026-10-06": { A: row({ HIT: 3 }), B: row({}) },
+  "2026-10-07": { A: row({}), B: row({}) },          // today, nothing played yet
+} };
+const pre = DR.compute({ is_current: true, stats: { A: {}, B: {} }, pww: { A: 200, B: 50 }, daily: liveDays });
+assert.deepEqual(pre.days.map(d => d.date), ["2026-10-05", "2026-10-06"], "empty trailing day left off");
+assert.deepEqual(pre.days[1].score, { A: 200, B: 50 }, "last shown day carries the published score");
+// ... once anyone has a stat today, today appears
+liveDays.days["2026-10-07"].B = row({ SOG: 1 });
+assert.equal(DR.compute({ is_current: true, stats: { A: {}, B: {} }, daily: liveDays }).days.length, 3);
+// A finished week keeps every day, even an empty last one (no games that day)
+liveDays.days["2026-10-07"].B = row({});
+assert.equal(DR.compute({ is_current: false, stats: { A: {}, B: {} }, daily: liveDays }).days.length, 3);
+// ... and an empty day in the middle of a live week is a real day with no games: kept
+const mid = { cols, days: { "2026-10-05": { A: row({ G: 1 }) }, "2026-10-06": { A: row({}) }, "2026-10-07": { A: row({ G: 1 }) } } };
+assert.equal(DR.compute({ is_current: true, stats: { A: {} }, daily: mid }).days.length, 3);
 
 console.log("daily tests passed");

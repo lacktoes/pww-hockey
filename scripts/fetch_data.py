@@ -303,6 +303,15 @@ DAILY_IDS  = ["1", "2", "5", "8", "14", "16", "31", "32", "19", "25", "24", "27"
 BENCH      = ("BN", "IR", "IR+", "NA")
 
 
+def yahoo_today():
+    """Today's date on Yahoo's calendar: US Pacific (falls back to UTC-8 without tz data)."""
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.now(ZoneInfo("America/Los_Angeles")).date()
+    except Exception:
+        return (datetime.now(timezone.utc) - timedelta(hours=8)).date()
+
+
 def fetch_team_day(team_key, day, headers):
     """One team's totals for one date: the sum of its active-slot players' stats that day,
     plus goalie appearances (a goalie in a G slot who faced a shot or made a save). Summed
@@ -456,8 +465,11 @@ def fetch_week(league_key, week, live_week, total_teams, headers, prev_pww=None,
     stored  = dict(((prev_week or {}).get("daily") or {}).get("days") or {})
     days    = {}
     if week_dates[0] and week_dates[1]:
-        today  = datetime.now(timezone.utc).date().isoformat()
-        recent = (datetime.now(timezone.utc).date() - timedelta(days=2)).isoformat()
+        # Yahoo's days are US dates (rollover at midnight Pacific). By UTC, the next US day
+        # "starts" in the middle of the previous evening's games, which added an empty day.
+        ydate  = yahoo_today()
+        today  = ydate.isoformat()
+        recent = (ydate - timedelta(days=2)).isoformat()
         wanted = [d for d in week_days(week_dates[0], week_dates[1]) if d <= today]
 
         def read_day(d, names):

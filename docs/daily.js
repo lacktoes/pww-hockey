@@ -50,6 +50,11 @@
     const o = Object.assign({ cats: CATS, weights: WEIGHTS }, opts || {});
     const daily = week && week.daily && week.daily.days ? week.daily : null;
     const dates = daily ? Object.keys(daily.days).sort() : [];
+    // In the live week, a day whose games haven't started is all zeros. Left in, it repeats
+    // the day before under the new date, and the first real results then look like they
+    // rewrote that day. Leave trailing empty days off until someone has a stat.
+    const active = d => Object.values(daily.days[d] || {}).some(r => (r || []).some(v => Number(v)));
+    if (week && week.is_current) while (dates.length > 1 && !active(dates[dates.length - 1])) dates.pop();
     if (!dates.length) return null;
 
     const cols = daily.cols || [];

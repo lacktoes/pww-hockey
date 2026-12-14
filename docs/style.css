@@ -538,6 +538,7 @@ main { max-width: var(--max-w); margin: 0 auto; padding: 20px; display: flex; fl
 .race-chart { position: relative; }
 .race-chart svg { width: 100%; height: auto; display: block; overflow: visible; }
 .race-chart .race-tick { font-size: 10px; fill: var(--text-2); }
+.race-chart .race-sofar { fill: var(--accent); font-style: italic; }
 .race-chart .race-grid { stroke: var(--border); stroke-width: 1; }
 .race-chart .race-guide { stroke: var(--text-2); stroke-width: 1; stroke-dasharray: 2 3; }
 .race-chart .race-line, .race-chart .race-end { cursor: pointer; transition: stroke-opacity 0.2s, opacity 0.2s; }
