@@ -1,29 +1,37 @@
 name: Update Dashboard Data
 
+# The site refreshes on a Brisbane-time schedule (scripts/keep_fresh.py): every 15 minutes on
+# Monday 8am-4:45pm, every 30 minutes 9am-4:30pm on other days, October to April.
+#
+# GitHub's own schedule trigger runs only about 2 of 7 times a day, hours late, so it can't
+# keep that timetable. Instead each run stays up for up to ~5.5 hours, updating at every
+# slot, then starts the next run itself (workflow_dispatch with the built-in token, which
+# GitHub allows). The chain carries on by itself. The crons below only restart it if it
+# ever breaks, and a push that changes this file or the loop starts it straight away.
 on:
   schedule:
-    # Hourly 9am–3pm AEST (23:00–05:00 UTC), NHL season only (Oct–Apr)
-    # 23 UTC = 9am AEST next day; stops at 05 UTC = 3pm AEST
-    # No later runs -- Yahoo rolls over ~07 UTC (midnight US Pacific) causing bad data
-    - cron: "0 23 * 1-4,10-12 *"
-    - cron: "0 0,1,2,3,4,5 * 1-4,10-12 *"
-    # GitHub runs these "best effort": in practice about 2 a day, hours late (Nov-Dec 2026).
-    # They're a backstop. The on-time refreshes, including every 15 minutes on Monday
-    # afternoons when the week is decided, come from cron-job.org calling workflow_dispatch
-    # below (see scripts/README.md, "Refresh schedule").
-  workflow_dispatch:   # manual trigger: the Actions tab, or cron-job.org via the API
+    - cron: "23 22,1,4 * 1-4,10-12 *"
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/update-dashboard.yml
+      - scripts/keep_fresh.py
+  workflow_dispatch:
 
-# One run at a time: a 15-minute run that overruns waits instead of racing the next push.
+# One run at a time. A run that arrives while another is going waits. If several wait, only
+# the newest is kept, so two chains merge back into one.
 concurrency:
   group: update-dashboard
   cancel-in-progress: false
 
 permissions:
-  contents: write    # needed to commit data.json back to the repo
+  contents: write    # commit the data back to the repo
+  actions: write     # start the next run
 
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 360
 
     steps:
       - name: Checkout repository
@@ -37,20 +45,27 @@ jobs:
       - name: Install dependencies
         run: pip install -r scripts/requirements.txt
 
-      - name: Fetch Yahoo data for the current season
-        # Reads the league's public feed (pub-api-ro.fantasysports.yahoo.com) -- no OAuth,
-        # no secrets. The league must stay publicly viewable. League key comes from
-        # docs/league_keys.json. The old YAHOO_* secrets are no longer used.
+      - name: Keep the site fresh (up to 5.5 hours)
+        # Reads the league's public feed (pub-api-ro.fantasysports.yahoo.com): no OAuth, no
+        # secrets. The league must stay publicly viewable.
+        timeout-minutes: 340
         env:
-          GITHUB_REPOSITORY:   ${{ github.repository }}
-        run: python scripts/fetch_data.py
-
-      - name: Commit and push updated data
+          GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
           git config user.name  "PWW Bot"
           git config user.email "pww-bot@users.noreply.github.com"
-          git add docs/data.json docs/data-*.json docs/seasons.json
-          git diff --staged --quiet || git commit -m "Auto-update: $(date -u '+%Y-%m-%d %H:%M UTC')"
-          git pull --rebase
-          git push
+          python -u scripts/keep_fresh.py
 
+      - name: Start the next run
+        # Runs even if the step above failed or timed out; not if the run was cancelled by
+        # hand. Off-season (May-September) the chain stops here, and the October cron
+        # restarts it.
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if python scripts/keep_fresh.py --in-season; then
+            gh workflow run update-dashboard.yml --repo "$GITHUB_REPOSITORY" --ref main
+          else
+            echo "Off-season: not starting another run."
+          fi

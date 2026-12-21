@@ -87,32 +87,32 @@ are refetched, since Yahoo backdates stat corrections.
 
 ## Refresh schedule
 
-GitHub's own `schedule:` trigger is best effort. In Nov-Dec 2026 it ran about 2 of the 7
-daily times, 3 to 13 hours late, so it's only a backstop now. The on-time refreshes come
-from **cron-job.org**, which calls the workflow's "run now" API (`workflow_dispatch`).
-GitHub starts those within a minute.
+`scripts/keep_fresh.py` refreshes on Brisbane time, October to April:
 
-- **Request:** `POST https://api.github.com/repos/lacktoes/pww-hockey/actions/workflows/update-dashboard.yml/dispatches`
-- **Headers:**
-  - `Authorization: Bearer <token>`
-  - `Accept: application/vnd.github+json`
-  - `X-GitHub-Api-Version: 2022-11-28`
-  - `Content-Type: application/json`
-- **Body:** `{"ref":"main"}`. Success is HTTP 204, with an empty body.
-- **Token:** a fine-grained personal access token for this repository only, with
-  **Actions: Read and write** and nothing else. It lives only in cron-job.org.
-- **Jobs (timezone Australia/Brisbane):**
-  - **Monday finals:** `*/15 12-16 * * 1`, every 15 minutes from 12:00 to 16:45 on
-    Mondays, when Sunday night's games finish.
-  - **Daily:** `0 9-15 * * *`, hourly from 9am to 3pm.
-- **Out of season:** turn both jobs off in cron-job.org (May to September).
+- **Monday:** every 15 minutes, 8am to 4:45pm, when Sunday's US games decide the week.
+- **Other days:** every 30 minutes, 9am to 4:30pm.
 
-The workflow's `concurrency` group queues a run that starts while another is still going,
-so runs never race each other's push.
+**Why it works this way.** GitHub's own `schedule:` trigger only ran about 2 of 7 daily
+times in Nov-Dec 2026, hours late.
 
-The site's **↻ Refresh** button starts runs too, through a Cloudflare Worker that holds the
-token. It only offers a refresh when the data is over 30 minutes old and a game is live or
-has finished since the last update. See `worker/README.md`.
+**How it works.** Each workflow run stays up for up to about 5.5 hours. It updates at every
+slot, then starts the next run itself (`workflow_dispatch` with the built-in token).
+Overnight, a run just waits and hands over. The chain needs no outside service or secret.
+
+**If the chain breaks:**
+
+- The three crons in the workflow restart it.
+- Pushing a change to the workflow or to `keep_fresh.py` also starts it.
+- Out of season the chain stops, and the October crons start it again.
+
+To see the timetable:
+
+```bash
+python scripts/keep_fresh.py --plan
+```
+
+The site's **↻ Refresh** button (`worker/`) is built but switched off (`REFRESH_API` is
+empty). If it's ever switched on, note that a click is queued behind the running chain.
 
 ## Backfilling
 
