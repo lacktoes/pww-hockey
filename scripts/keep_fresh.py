@@ -27,6 +27,7 @@ BUDGET = timedelta(hours=5, minutes=30)        # GitHub stops a job at 6 hours
 GRACE = timedelta(minutes=14)                  # a slot counts as "now" for this long
 
 DATA_FILES = "docs/data.json docs/data-*.json docs/seasons.json"
+EXTRA_FILES = ("docs/odds-*.json", "docs/wrapped*.json", "cache/log-*.json")
 
 
 def day_slots(day):
@@ -79,7 +80,13 @@ def update():
     if sh("python scripts/fetch_data.py") != 0:
         print("fetch failed; trying again at the next slot", flush=True)
         return
+    # Extras: the results still go out if one of these fails.
+    for script in ("odds.py", "wrapped.py"):
+        if sh("python scripts/" + script) != 0:
+            print(script + " failed; carrying on without it", flush=True)
     sh("git add " + DATA_FILES)
+    for files in EXTRA_FILES:                    # one by one: git add stages nothing if a name is missing
+        sh("git add " + files)
     if sh("git diff --staged --quiet") == 0:
         print("no change", flush=True)
         return

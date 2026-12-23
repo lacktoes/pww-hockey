@@ -15,7 +15,7 @@ import re
 import sys
 
 DOCS = pathlib.Path(__file__).resolve().parent.parent / "docs"
-INDEX = DOCS / "index.html"
+PAGES = [DOCS / "index.html", DOCS / "wrapped.html"]
 
 
 def version(path):
@@ -23,8 +23,6 @@ def version(path):
 
 
 def main():
-    html = INDEX.read_text(encoding="utf-8")
-
     def stamp(m):
         attr, name = m.group(1), m.group(2)
         f = DOCS / name
@@ -32,12 +30,14 @@ def main():
             return m.group(0)
         return '{}="{}?v={}"'.format(attr, name, version(f))
 
-    new = re.sub(r'(src|href)="([\w.-]+\.(?:js|css))(?:\?v=[\w]*)?"', stamp, html)
-    if new != html:
-        INDEX.write_text(new, encoding="utf-8")
-        print("stamped:", ", ".join(re.findall(r'"([\w.-]+\.(?:js|css)\?v=\w+)"', new)))
-    else:
-        print("already current")
+    for page in PAGES:
+        html = page.read_text(encoding="utf-8")
+        new = re.sub(r'(src|href)="([\w.-]+\.(?:js|css))(?:\?v=[\w]*)?"', stamp, html)
+        if new != html:
+            page.write_text(new, encoding="utf-8")
+            print(page.name, "stamped:", ", ".join(re.findall(r'"([\w.-]+\.(?:js|css)\?v=\w+)"', new)))
+        else:
+            print(page.name, "already current")
     return 0
 
 

@@ -189,6 +189,30 @@ hides for weeks without daily totals (seasons before 2026-27).
 node tests/daily.test.js
 ```
 
+## Playoff odds (Season tab)
+
+`odds.py` runs after every refresh and writes `docs/odds-<season>.json`. It plays the rest of the
+regular season 20,000 times on Yahoo's real schedule. Each team's expected week is its average so
+far, pulled part of the way to the league average (`SHRINK`); each simulated week adds the swings of
+a real team-week, all 12 categories together. Check it, and the choice of `SHRINK`, against last
+season with `python scripts/odds.py --backtest`.
+
+## Wrapped
+
+`docs/wrapped.html` shows each team its season as a run of cards. There is nothing to maintain:
+
+- `season_log.py` keeps `cache/log-<season>.json`: every team's lineup and every player's stats, day
+  by day. It asks Yahoo about once a second and stops if told to slow down; the next refresh carries on.
+- `wrapped.py` works out the cards. The half-season edition updates two days after each week ends,
+  then freezes at the middle week (13 of 26). The full edition is built once, when the last week is over.
+- Players are compared by points: their share of the team's weekly winner score, from the same
+  category values the site already uses. Nothing else about player value goes in or is shown.
+- `wrapped_lines.py` holds the jokes. Edit freely; `tests/test_wrapped.py` catches a blank that
+  can't be filled.
+
+The refresh runs both, and still publishes the results if either fails. To rebuild by hand:
+`python scripts/wrapped.py --force`, then `python tests/test_wrapped.py`.
+
 ## After changing the page's CSS or JS
 
 ```bash

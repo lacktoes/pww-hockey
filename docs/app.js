@@ -918,7 +918,58 @@ function renderSeasonPage() {
 
   renderLeaguePtsChart();
   renderAllPlay();
+  renderOdds();
 }
+
+// ── Playoff odds (docs/odds-<season>.json, written by scripts/odds.py) ───────
+const oddsCache = {};
+const oddsPct = p => p == null ? "–" : p >= 0.9995 ? "100%" : p >= 0.995 ? ">99%" : p <= 0 ? "0%" : p < 0.005 ? "<1%" : Math.round(p * 100) + "%";
+
+async function renderOdds() {
+  const card = document.getElementById("odds-card"), season = curSeason;
+  card.hidden = true;
+  if (!season) return;
+  if (!(season in oddsCache)) {
+    try {
+      const r = await fetch(`odds-${season}.json`, { cache: "no-cache" });
+      oddsCache[season] = r.ok ? await r.json() : null;
+    } catch (e) { oddsCache[season] = null; }
+  }
+  const o = oddsCache[season];
+  if (!o || season !== curSeason || o.after_week >= o.last_week) return;
+
+  const before = o.history[String(o.live ? o.after_week : o.after_week - 1)];
+  const cell = p => p == null ? "–" : `<span class="odds-cell" style="--p:${p}">${oddsPct(p)}</span>`;
+  const rows = Object.entries(o.odds)
+    .sort((a, b) => b[1].playoffs - a[1].playoffs || a[1].avg_seed - b[1].avg_seed)
+    .map(([t, v], i) => {
+      const was = before && before[o.teams.indexOf(t)];
+      const d = was == null ? 0 : Math.round((v.playoffs - was) * 100);
+      return `<tr class="${i === 6 ? "odds-cut" : ""}">
+        <td class="td-team"><div class="td-team-inner">${smLogoImg(t)}<span title="${t}">${t}</span></div></td>
+        <td><div class="odds-main"><b>${oddsPct(v.playoffs)}</b><span class="odds-track"><i style="width:${v.playoffs * 100}%"></i></span></div></td>
+        <td class="${d > 0 ? "odds-up" : d < 0 ? "odds-down" : ""}">${d > 0 ? "▲" + d : d < 0 ? "▼" + -d : "–"}</td>
+        <td>${v.avg_seed.toFixed(1)}</td>
+        <td>${cell(v.bye)}</td><td>${cell(v.title)}</td>
+        <td>${oddsPct(v.if_win)}</td><td>${oddsPct(v.if_lose)}</td>
+      </tr>`;
+    }).join("");
+  document.getElementById("odds-hint").innerHTML =
+    `The rest of the season played out 20,000 times on the real schedule, using how each team has scored so far. Top 6 make it, top 2 get a bye. ` +
+    `Change is in percentage points since ${o.live ? `the end of week ${o.after_week}` : "a week earlier"}. The last two columns are the playoff chances after a win or a loss in week ${o.week}.`;
+  document.getElementById("odds-body").innerHTML = `<div class="table-wrap"><table class="stats-table odds-table">
+    <thead><tr><th class="th-team">Team</th><th>Playoffs</th><th>Change</th><th>Avg finish</th><th>Bye</th><th>Title</th><th>Win wk ${o.week}</th><th>Lose wk ${o.week}</th></tr></thead>
+    <tbody>${rows}</tbody></table></div>`;
+  card.hidden = false;
+}
+
+// ── Link to the newest Wrapped ───────────────────────────────────────────────
+fetch("wrapped.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(w => {
+  if (!w) return;
+  const a = document.getElementById("wrapped-banner");
+  a.innerHTML = `<b>${w.edition === "full" ? "Season Wrapped" : "Half-Season Wrapped"}</b><span>Your team, reviewed by a referee who doesn't like you</span>`;
+  a.hidden = false;
+}).catch(() => {});
 
 function teamBg(name) {
   if (!name) return "transparent";
