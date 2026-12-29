@@ -2,7 +2,7 @@
   "meta": {
     "season": "2026-27",
     "league_key": "477.l.1809",
-    "last_updated": "2026-12-29T06:30:22.912287+00:00",
+    "last_updated": "2026-12-29T23:00:26.099724+00:00",
     "current_week": 14,
     "complete": false,
     "goalie_min": 3
@@ -6389,10 +6389,10 @@
             "2",
             "2",
             "2",
-            "T",
             "1",
             "1",
-            "T"
+            "1",
+            "1"
           ],
           "source": "yahoo"
         },
@@ -6411,7 +6411,7 @@
             "1",
             "1",
             "1",
-            "T"
+            "1"
           ],
           "source": "yahoo"
         },
@@ -6446,10 +6446,10 @@
             "2",
             "1",
             "1",
-            "T",
             "1",
             "1",
-            "T"
+            "1",
+            "1"
           ],
           "source": "yahoo"
         }
@@ -6461,7 +6461,7 @@
           "PIM": 4.0,
           "PPP": 1.0,
           "SOG": 16.0,
-          "FW": 38.0,
+          "FW": 37.0,
           "HIT": 13.0,
           "BLK": 4.0,
           "W": 0.0,
@@ -6626,31 +6626,31 @@
       },
       "pww": {
         "MacHawks": 448.03,
-        "Adam's Assassins": 172.04,
-        "Ball Bag's Bandits": 143.04,
-        "Don Cherry Lemons": 370.46,
-        "Jts blacktastics": 420.21,
-        "Moore Misconduct": 289.0,
-        "slap and tickle": 675.47,
-        "The Beezus Christs": 478.43,
+        "Adam's Assassins": 172.94,
+        "Ball Bag's Bandits": 143.87,
+        "Don Cherry Lemons": 371.44,
+        "Jts blacktastics": 420.66,
+        "Moore Misconduct": 289.6,
+        "slap and tickle": 677.95,
+        "The Beezus Christs": 479.63,
         "The Jackson 5 Holes": 216.67,
-        "Thumpers \ud83c\udfd2": 315.19,
-        "The Cougars": 336.83,
-        "Hotdog\u2019s Hitters": 803.37
+        "Thumpers \ud83c\udfd2": 315.64,
+        "The Cougars": 338.25,
+        "Hotdog\u2019s Hitters": 805.47
       },
       "deltas": {
         "MacHawks": -22.43,
-        "Adam's Assassins": -450.8,
-        "Ball Bag's Bandits": -358.79,
-        "Don Cherry Lemons": -94.37,
-        "Jts blacktastics": 31.76,
-        "Moore Misconduct": -217.76,
-        "slap and tickle": 35.1,
-        "The Beezus Christs": -199.56,
+        "Adam's Assassins": -449.9,
+        "Ball Bag's Bandits": -357.96,
+        "Don Cherry Lemons": -93.39,
+        "Jts blacktastics": 32.21,
+        "Moore Misconduct": -217.16,
+        "slap and tickle": 37.58,
+        "The Beezus Christs": -198.36,
         "The Jackson 5 Holes": -224.48,
-        "Thumpers \ud83c\udfd2": -349.88,
-        "The Cougars": -345.29,
-        "Hotdog\u2019s Hitters": 264.76
+        "Thumpers \ud83c\udfd2": -349.43,
+        "The Cougars": -343.87,
+        "Hotdog\u2019s Hitters": 266.86
       },
       "leaders": {
         "G": "Hotdog\u2019s Hitters",
@@ -6712,7 +6712,7 @@
         ],
         "days": {
           "2026-12-28": {
-            "MacHawks": [3, 2, 4, 1, 16, 38, 13, 4, 0, 0, 0, 0, 0],
+            "MacHawks": [3, 2, 4, 1, 16, 37, 13, 4, 0, 0, 0, 0, 0],
             "Adam's Assassins": [0, 1, 2, 0, 7, 13, 7, 6, 0, 0, 0, 0, 0],
             "Ball Bag's Bandits": [1, 1, 5, 0, 10, 12, 3, 1, 0, 0, 0, 0, 0],
             "Don Cherry Lemons": [2, 4, 2, 3, 16, 14, 5, 5, 0, 0, 0, 0, 0],
@@ -6724,6 +6724,20 @@
             "Thumpers \ud83c\udfd2": [0, 4, 0, 1, 12, 7, 5, 6, 0, 7, 11, 0, 1],
             "The Cougars": [1, 3, 11, 1, 15, 20, 3, 3, 0, 0, 0, 0, 0],
             "Hotdog\u2019s Hitters": [4, 7, 2, 5, 21, 29, 7, 3, 1, 15, 17, 0, 1]
+          },
+          "2026-12-29": {
+            "MacHawks": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            "Adam's Assassins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            "Ball Bag's Bandits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            "Don Cherry Lemons": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            "Jts blacktastics": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            "Moore Misconduct": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            "slap and tickle": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            "The Beezus Christs": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            "The Jackson 5 Holes": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            "Thumpers \ud83c\udfd2": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            "The Cougars": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            "Hotdog\u2019s Hitters": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
           }
         }
       },
