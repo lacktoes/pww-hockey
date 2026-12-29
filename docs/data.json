@@ -2,7 +2,7 @@
   "meta": {
     "season": "2026-27",
     "league_key": "477.l.1809",
-    "last_updated": "2026-12-29T06:00:27.835650+00:00",
+    "last_updated": "2026-12-29T06:30:22.912287+00:00",
     "current_week": 14,
     "complete": false,
     "goalie_min": 3
@@ -6461,7 +6461,7 @@
           "PIM": 4.0,
           "PPP": 1.0,
           "SOG": 16.0,
-          "FW": 35.0,
+          "FW": 38.0,
           "HIT": 13.0,
           "BLK": 4.0,
           "W": 0.0,
@@ -6626,31 +6626,31 @@
       },
       "pww": {
         "MacHawks": 448.03,
-        "Adam's Assassins": 174.9,
-        "Ball Bag's Bandits": 145.66,
-        "Don Cherry Lemons": 373.56,
-        "Jts blacktastics": 421.64,
-        "Moore Misconduct": 290.91,
-        "slap and tickle": 683.34,
-        "The Beezus Christs": 482.24,
+        "Adam's Assassins": 172.04,
+        "Ball Bag's Bandits": 143.04,
+        "Don Cherry Lemons": 370.46,
+        "Jts blacktastics": 420.21,
+        "Moore Misconduct": 289.0,
+        "slap and tickle": 675.47,
+        "The Beezus Christs": 478.43,
         "The Jackson 5 Holes": 216.67,
-        "Thumpers \ud83c\udfd2": 316.62,
-        "The Cougars": 341.36,
-        "Hotdog\u2019s Hitters": 810.04
+        "Thumpers \ud83c\udfd2": 315.19,
+        "The Cougars": 336.83,
+        "Hotdog\u2019s Hitters": 803.37
       },
       "deltas": {
         "MacHawks": -22.43,
-        "Adam's Assassins": -447.94,
-        "Ball Bag's Bandits": -356.17,
-        "Don Cherry Lemons": -91.27,
-        "Jts blacktastics": 33.19,
-        "Moore Misconduct": -215.85,
-        "slap and tickle": 42.97,
-        "The Beezus Christs": -195.75,
+        "Adam's Assassins": -450.8,
+        "Ball Bag's Bandits": -358.79,
+        "Don Cherry Lemons": -94.37,
+        "Jts blacktastics": 31.76,
+        "Moore Misconduct": -217.76,
+        "slap and tickle": 35.1,
+        "The Beezus Christs": -199.56,
         "The Jackson 5 Holes": -224.48,
-        "Thumpers \ud83c\udfd2": -348.45,
-        "The Cougars": -340.76,
-        "Hotdog\u2019s Hitters": 271.43
+        "Thumpers \ud83c\udfd2": -349.88,
+        "The Cougars": -345.29,
+        "Hotdog\u2019s Hitters": 264.76
       },
       "leaders": {
         "G": "Hotdog\u2019s Hitters",
@@ -6712,7 +6712,7 @@
         ],
         "days": {
           "2026-12-28": {
-            "MacHawks": [3, 2, 4, 1, 16, 35, 13, 4, 0, 0, 0, 0, 0],
+            "MacHawks": [3, 2, 4, 1, 16, 38, 13, 4, 0, 0, 0, 0, 0],
             "Adam's Assassins": [0, 1, 2, 0, 7, 13, 7, 6, 0, 0, 0, 0, 0],
             "Ball Bag's Bandits": [1, 1, 5, 0, 10, 12, 3, 1, 0, 0, 0, 0, 0],
             "Don Cherry Lemons": [2, 4, 2, 3, 16, 14, 5, 5, 0, 0, 0, 0, 0],
